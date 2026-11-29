@@ -1,0 +1,76 @@
+TYPES OF RECURRENT NEURAL NETWORKS (RNN)
+
+1. What is an RNN?
+
+A Recurrent Neural Network (RNN) is a type of neural network designed to
+process sequential data. It is useful when the order of information
+matters.
+
+Examples: - Text and sentences - Speech and audio - Time-series data
+(stock prices, temperature, sensor readings) - Video frame sequences
+
+Unlike a basic feedforward neural network, an RNN maintains a hidden
+state (memory) that carries information from previous time steps.
+
+At time step t: h_t = f(W_xh x_t + W_hh h_(t-1) + b_h) y_t = g(W_hy
+h_t + b_y)
+
+Where: - x_t = current input - h_t = current hidden state - h_(t-1) =
+previous hidden state - y_t = output at the current time step - W and b
+= learnable weights and biases - f and g = activation functions
+
+The hidden state allows the network to use information from earlier
+inputs.
+
+2. Main Types of RNN Based on Input and Output
+
+A. One-to-One
+
+Meaning: One input produces one output. This is the structure of a
+traditional neural network and is not usually considered a
+sequence-processing RNN architecture.
+
+Example: - An image classifier receives one image and predicts one
+label. - Input: one image - Output: “Cat”
+
+B. One-to-Many
+
+Meaning: One input is used to generate a sequence of outputs.
+
+Example: - Image caption generation - Input: one image - Output: “A dog
+is playing in the park.”
+
+The model receives one image representation and generates words one by
+one.
+
+C. Many-to-One
+
+Meaning: A sequence of inputs produces one final output.
+
+Example: - Sentiment analysis - Input: “The movie was really
+excellent.” - Output: Positive
+
+Other examples: - Classifying an email as spam or not spam - Predicting
+whether a customer will leave a service using their activity history
+
+D. Many-to-Many (Same Length)
+
+Meaning: A sequence of inputs produces a sequence of outputs, usually
+with an output at each time step. The input and output sequences have
+the same length.
+
+Example: - Part-of-speech tagging - Input: “Ali is reading” - Output:
+“Noun Verb Verb”
+
+Other example: - Assigning a label to every frame in a video.
+
+E. Many-to-Many (Different Length)
+
+Meaning: An input sequence is processed first, and then a separate
+output sequence is generated. The input and output sequences may have
+different lengths.
+
+Example: - Machine translation - Input: “I love machine learning.” -
+Output: “Mujhe machine learning pasand hai.”
+
+This is commonly implemented using an Encoder-Decoder architecture.
